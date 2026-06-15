@@ -3,29 +3,26 @@ import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
 
-import { siGithub } from "simple-icons";
+import { Mail, MessageSquare } from "lucide-react";
 
 import { AppSidebar } from "@/app/(main)/dashboard/_components/sidebar/app-sidebar";
-import { SimpleIcon } from "@/components/simple-icon";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { users } from "@/data/users";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { SIDEBAR_COLLAPSIBLE_VALUES, SIDEBAR_VARIANT_VALUES } from "@/lib/preferences/layout";
 import { cn } from "@/lib/utils";
 import { getPreference } from "@/server/server-actions";
 
-import { AccountSwitcher } from "./_components/sidebar/account-switcher";
-import { LayoutControls } from "./_components/sidebar/layout-controls";
-import { SearchDialog } from "./_components/sidebar/search-dialog";
-import { ThemeSwitcher } from "./_components/sidebar/theme-switcher";
+import { AddShortcutButton } from "./_components/sidebar/add-shortcut-button";
+import { HeaderLeft } from "./_components/sidebar/header-left";
 
 export default async function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const cookieStore = await cookies();
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
-  const [variant, collapsible] = await Promise.all([
+  const [variant, collapsible, showSidebarTrigger] = await Promise.all([
     getPreference("sidebar_variant", SIDEBAR_VARIANT_VALUES, "inset"),
     getPreference("sidebar_collapsible", SIDEBAR_COLLAPSIBLE_VALUES, "icon"),
+    getPreference("show_sidebar_trigger", ["true", "false"], "true"),
   ]);
 
   return (
@@ -45,7 +42,8 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
           "[html[data-content-layout=centered]_&>*]:max-w-screen-2xl",
           "peer-data-[variant=inset]:border",
           "[--dashboard-header-height:--spacing(12)]",
-          "min-w-0 overflow-x-hidden",
+          "flex min-w-0 flex-col overflow-hidden",
+          "max-h-svh peer-data-[variant=inset]:max-h-[calc(100svh-var(--spacing)*4)]",
         )}
       >
         <header
@@ -56,36 +54,30 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
           )}
         >
           <div className="flex w-full items-center justify-between px-4 lg:px-6">
-            <div className="flex items-center gap-1 lg:gap-2">
-              <SidebarTrigger className="-ml-1" />
-              <Separator
-                orientation="vertical"
-                className="mx-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
-              />
-              <SearchDialog />
-            </div>
+            <HeaderLeft initialShow={showSidebarTrigger === "true"} />
             <div className="flex items-center gap-2">
-              <LayoutControls />
-              <ThemeSwitcher />
-              <Button asChild size="icon">
-                <Link
-                  prefetch={false}
-                  href="https://github.com/arhamkhnz/next-shadcn-admin-dashboard"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Open GitHub repository"
-                >
-                  <SimpleIcon icon={siGithub} className="fill-primary-foreground" />
+              <Button variant="secondary" asChild>
+                <Link href="/dashboard/chat" prefetch={false}>
+                  <MessageSquare />
+                  <span>Chat</span>
                 </Link>
               </Button>
-              <AccountSwitcher users={users} />
+              <Button variant="secondary" asChild>
+                <Link href="/dashboard/mail" prefetch={false}>
+                  <Mail />
+                  <span>Mail</span>
+                </Link>
+              </Button>
+              <AddShortcutButton />
             </div>
           </div>
         </header>
         {/* Pages can set data-content-padding="false" to render full-bleed app layouts. */}
-        <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
-          {children}
-        </div>
+        <ScrollArea className="min-h-0 flex-1">
+          <div className="min-h-0 min-w-0 p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
+            {children}
+          </div>
+        </ScrollArea>
       </SidebarInset>
     </SidebarProvider>
   );

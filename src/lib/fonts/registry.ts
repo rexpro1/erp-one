@@ -6,6 +6,7 @@ import {
   Inter,
   JetBrains_Mono,
   Lora,
+  Manrope,
   Merriweather,
   Noto_Sans,
   Noto_Serif,
@@ -102,6 +103,11 @@ const lora = Lora({
   variable: "--font-lora",
 });
 
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+});
+
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair-display",
@@ -147,6 +153,10 @@ export const fontRegistry = {
   outfit: {
     label: "Outfit",
     font: outfit,
+  },
+  manrope: {
+    label: "Manrope",
+    font: manrope,
   },
   geistMono: {
     label: "Geist Mono",

@@ -1233,6 +1233,6 @@ export const conversations: Conversation[] = [
 ];
 
 export const currentUser = {
-  name: "Arham Khan",
-  email: "arham.khan@weblabs.studio",
+  name: "Fadhlur Rahman",
+  email: "fdrahman@rexcorp.id",
 };

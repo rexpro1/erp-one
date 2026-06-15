@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 import { type StoreApi, useStore } from "zustand";
 
+import { getClientCookie } from "@/lib/cookie.client";
 import { type FontKey, fontRegistry } from "@/lib/fonts/registry";
 import {
   CONTENT_LAYOUT_VALUES,
@@ -30,6 +31,8 @@ function readDomState(): Partial<PreferencesState> {
 
   const themeModeAttr = getSafeValue(root.getAttribute("data-theme-mode"), THEME_MODE_VALUES);
   const resolvedMode = root.classList.contains("dark") ? "dark" : "light";
+  const showQuickCreateCookie = getClientCookie("show_quick_create");
+  const showSidebarTriggerCookie = getClientCookie("show_sidebar_trigger");
 
   return {
     themeMode: themeModeAttr ?? resolvedMode,
@@ -40,6 +43,8 @@ function readDomState(): Partial<PreferencesState> {
     navbarStyle: getSafeValue(root.getAttribute("data-navbar-style"), NAVBAR_STYLE_VALUES),
     sidebarVariant: getSafeValue(root.getAttribute("data-sidebar-variant"), SIDEBAR_VARIANT_VALUES),
     sidebarCollapsible: getSafeValue(root.getAttribute("data-sidebar-collapsible"), SIDEBAR_COLLAPSIBLE_VALUES),
+    showQuickCreate: showQuickCreateCookie !== undefined ? showQuickCreateCookie === "true" : undefined,
+    showSidebarTrigger: showSidebarTriggerCookie !== undefined ? showSidebarTriggerCookie === "true" : undefined,
   };
 }
 

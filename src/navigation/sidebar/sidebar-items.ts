@@ -13,7 +13,7 @@ import {
   type LucideIcon,
   Mail,
   MessageSquare,
-  ReceiptText,
+  Settings,
   ShoppingBag,
   SquareArrowUpRight,
   Users,
@@ -63,6 +63,10 @@ export const sidebarItems: NavGroup[] = [
         title: "Finance",
         url: "/dashboard/finance",
         icon: Banknote,
+        subItems: [
+          { title: "Overview", url: "/dashboard/finance" },
+          { title: "Invoice", url: "/dashboard/invoice" },
+        ],
       },
       {
         title: "Analytics",
@@ -117,11 +121,7 @@ export const sidebarItems: NavGroup[] = [
         url: "/dashboard/kanban",
         icon: Kanban,
       },
-      {
-        title: "Invoice",
-        url: "/dashboard/invoice",
-        icon: ReceiptText,
-      },
+
       {
         title: "Users",
         url: "/dashboard/users",
@@ -147,26 +147,22 @@ export const sidebarItems: NavGroup[] = [
   },
   {
     id: 3,
-    label: "Legacy",
+    label: "Other",
     items: [
       {
-        title: "Dashboards",
-        url: "/dashboard/default-v1",
+        title: "Settings",
+        url: "/dashboard/settings",
+        icon: Settings,
         subItems: [
-          { title: "Default V1", url: "/dashboard/default-v1" },
-          { title: "CRM V1", url: "/dashboard/crm-v1" },
-          { title: "Finance V1", url: "/dashboard/finance-v1" },
-          { title: "Analytics V1", url: "/dashboard/analytics-v1" },
+          { title: "Profile", url: "/dashboard/settings?tab=profile" },
+          { title: "Account", url: "/dashboard/settings?tab=account" },
+          { title: "Appearance", url: "/dashboard/settings?tab=appearance" },
+          { title: "Notifications", url: "/dashboard/settings?tab=notifications" },
+          { title: "Display", url: "/dashboard/settings?tab=display" },
         ],
       },
-    ],
-  },
-  {
-    id: 4,
-    label: "Misc",
-    items: [
       {
-        title: "Others",
+        title: "Help Center",
         url: "/dashboard/coming-soon",
         icon: SquareArrowUpRight,
         comingSoon: true,
